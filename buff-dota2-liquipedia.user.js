@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         网易 BUFF Dota 2 饰品 Liquipedia 链接
 // @namespace    https://github.com/admin05/buff-dota2-redirect
-// @version      1.0.0
+// @version      1.0.1
 // @description  在网易 BUFF 的 Dota 2 饰品详情页显示英文名和 Liquipedia 链接。
 // @match        https://buff.163.com/goods/*
 // @run-at       document-end
@@ -15,11 +15,6 @@
     'use strict';
 
     const wiki = 'https://liquipedia.net/dota2/';
-    const verifiedTitles = new Set([
-        'Seclusions of the Void',
-        'Golden Seclusions of the Void',
-        'Seclusions of the Void of the Crimson Witness',
-    ]);
     const rowId = 'buff-dota2-liquipedia-link';
 
     function getSteamMarketName(detail) {
@@ -67,6 +62,17 @@
         return hasNormalVariant ? baseName : englishName;
     }
 
+    function createWikiLink(url, label) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'c_Blue2';
+        link.style.textDecoration = 'underline';
+        link.textContent = label;
+        return link;
+    }
+
     const goodsId = location.pathname.match(/^\/goods\/(\d+)\/?$/)?.[1];
     const detail = document.querySelector('.detail-header .detail-cont');
     const heading = detail?.querySelector('h1');
@@ -80,25 +86,17 @@
     const query = wikiTitle || document.querySelector('span.cru-goods')?.textContent.trim();
     if (!query) return;
 
-    const isVerified = verifiedTitles.has(wikiTitle);
-    const url = isVerified
-        ? new URL(encodeURIComponent(wikiTitle.replaceAll(' ', '_')), wiki)
-        : new URL('Special:Search', wiki);
-    if (!isVerified) url.searchParams.set('search', query);
-
     const row = document.createElement('p');
     row.id = rowId;
     row.style.margin = '4px 0 8px';
 
-    const link = document.createElement('a');
-    link.href = url.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.className = 'c_Blue2';
-    link.style.textDecoration = 'underline';
-    const action = isVerified ? 'Liquipedia' : '在 Liquipedia 搜索';
-    link.textContent = englishName ? `${englishName} ↗ ${action}` : action;
+    if (wikiTitle) {
+        const articleUrl = wiki + encodeURIComponent(wikiTitle.replace(/\s+/g, '_'));
+        row.append(createWikiLink(articleUrl, `${englishName} ↗ Liquipedia`), ' · ');
+    }
 
-    row.append(link);
+    const searchUrl = new URL(`${wiki}Special:Search`);
+    searchUrl.searchParams.set('search', query);
+    row.append(createWikiLink(searchUrl.href, '在 Liquipedia 搜索'));
     heading.after(row);
 })();

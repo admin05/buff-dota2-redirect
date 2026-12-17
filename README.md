@@ -4,7 +4,7 @@
 
 [安装饰品 Liquipedia 链接脚本](https://raw.githubusercontent.com/admin05/buff-dota2-redirect/refs/heads/main/buff-dota2-liquipedia.user.js)
 
-在 BUFF 的 Dota 2 饰品详情页，脚本从页面的 Steam 市场链接或商品字段读取英文名，在标题下方添加一个新标签页链接。已核对的饰品直接打开 Liquipedia 条目，其余交给 Liquipedia 按名称查找。取不到英文名时，脚本会用 BUFF 的中文名提供搜索入口。
+在 BUFF 的 Dota 2 饰品详情页，脚本从页面的 Steam 市场链接或商品字段读取英文名，在标题下方添加 Liquipedia 链接。点击英文名会按条目标题直接打开新标签页。如果 Wiki 条目使用不同的标题，可以点旁边的「在 Liquipedia 搜索」。取不到英文名时，搜索入口会使用 BUFF 的中文名。
 
 例如，[纯金虚无隐世](https://buff.163.com/goods/904983?from=market#tab=selling) 会显示 **Golden Seclusions of the Void**，点击即可打开 [Liquipedia 饰品条目](https://liquipedia.net/dota2/Golden_Seclusions_of_the_Void)。
 
