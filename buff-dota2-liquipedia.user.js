@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         网易 BUFF Dota 2 饰品 Liquipedia 链接
 // @namespace    https://github.com/admin05/buff-dota2-redirect
-// @version      1.0.1
+// @version      1.0.2
 // @description  在网易 BUFF 的 Dota 2 饰品详情页显示英文名和 Liquipedia 链接。
 // @match        https://buff.163.com/goods/*
 // @run-at       document-end
@@ -15,6 +15,13 @@
     'use strict';
 
     const wiki = 'https://liquipedia.net/dota2/';
+    const knownArticleTitles = new Set([
+        'Demon Eater',
+        'Golden Seclusions of the Void',
+        'Judgement of the Fallen',
+        'Seclusions of the Void',
+        'Seclusions of the Void of the Crimson Witness',
+    ]);
     const rowId = 'buff-dota2-liquipedia-link';
 
     function getSteamMarketName(detail) {
@@ -90,13 +97,16 @@
     row.id = rowId;
     row.style.margin = '4px 0 8px';
 
-    if (wikiTitle) {
+    if (knownArticleTitles.has(wikiTitle)) {
         const articleUrl = wiki + encodeURIComponent(wikiTitle.replace(/\s+/g, '_'));
-        row.append(createWikiLink(articleUrl, `${englishName} ↗ Liquipedia`), ' · ');
+        row.append(createWikiLink(articleUrl, `${englishName} ↗ Liquipedia`));
+    } else {
+        const searchUrl = new URL(`${wiki}Special:Search`);
+        searchUrl.searchParams.set('search', query);
+        searchUrl.searchParams.set('go', 'Go');
+        const label = englishName ? `${englishName} ↗ 在 Liquipedia 搜索` : '在 Liquipedia 搜索';
+        row.append(createWikiLink(searchUrl.href, label));
     }
 
-    const searchUrl = new URL(`${wiki}Special:Search`);
-    searchUrl.searchParams.set('search', query);
-    row.append(createWikiLink(searchUrl.href, '在 Liquipedia 搜索'));
     heading.after(row);
 })();
