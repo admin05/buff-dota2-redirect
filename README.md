@@ -1,6 +1,6 @@
 # 网易 BUFF 首页跳转到 Dota 2
 
-访问 `https://buff.163.com/` 时，自动打开 `https://buff.163.com/?game=dota2`。
+访问 `https://buff.163.com/` 时，自动打开 Dota 2 在售页 `https://buff.163.com/market/dota2#tab=selling`。
 
 ## 安装
 
