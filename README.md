@@ -1,0 +1,9 @@
+# 网易 BUFF 首页跳转到 Dota 2
+
+访问 `https://buff.163.com/` 时，自动打开 `https://buff.163.com/?game=dota2`。
+
+## 安装
+
+在已启用 Tampermonkey 的浏览器中，[点击安装脚本](https://raw.githubusercontent.com/admin05/buff-dota2-redirect/main/buff-dota2.user.js)，然后在 Tampermonkey 的确认页面点击「安装」。
+
+如果浏览器直接显示源码，可在 Tampermonkey 的「管理面板 → 实用工具 → 从 URL 导入」中粘贴安装链接。
